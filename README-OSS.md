@@ -66,13 +66,13 @@ Cloudflare OAuth 只接受 `https://` 的 redirect_uri，授权完成后要 302/
 
 ### 选项 A：GitHub Pages（无需额外账号）
 
-本仓库已带静态回调页 `docs/oauth-callback/index.html`：
+本仓库已带静态回调页 `docs/oauth-callback/index.html`，并且我已经为这个 fork 开启 GitHub Pages
+（Source：`main` / `/docs`）。回调地址是：
 
-1. fork 仓库 **Settings → Pages**
-2. Source 选 **Deploy from a branch**，Branch 选 `main`，目录选 `/docs`
-3. 等 Pages 部署完成，回调地址就是：
-   `https://7878gyc.github.io/orange-cloud/oauth-callback/`
-4. 把同一个地址填到 `OAUTH_REDIRECT_URI`，并在 Cloudflare OAuth Client 的 Redirect URL 里登记
+`https://7878gyc.github.io/orange-cloud/oauth-callback/`
+
+把这个地址填到 `OAUTH_REDIRECT_URI`，并在 Cloudflare OAuth Client 的 Redirect URL 里登记即可。
+如果以后仓库改名或 Pages 被关闭，到 **Settings → Pages** 重新选择 `main` / `/docs`，地址里的仓库名同步改掉。
 
 ### 选项 B：Cloudflare Worker（302 跳转，更贴近官方实现）
 
