@@ -20,7 +20,7 @@
 | Secret | 必填 | 说明 |
 |---|---|---|
 | `OAUTH_CLIENT_ID` | ✅ | 你自己创建的 Cloudflare OAuth Client ID |
-| `OAUTH_REDIRECT_URI` | ✅ | 你自己的 HTTPS 回调中转地址，例如 `https://7878gyc.github.io/orange-cloud/oauth-callback/` |
+| `OAUTH_REDIRECT_URI` | ✅ | 你的 Cloudflare Worker 回调地址，例如 `https://orange-cloud-oauth.<你的子域>.workers.dev/oauth/callback` |
 | `ANDROID_KEYSTORE_BASE64` | 可选 | 持久签名密钥（`.jks` 的 base64）。不配则每次运行临时生成密钥签名，APK 不能覆盖升级 |
 | `ANDROID_KEYSTORE_PASSWORD` | 配了密钥则必填 | keystore 密码 |
 | `ANDROID_KEY_ALIAS` | 配了密钥则必填 | key alias |
@@ -40,7 +40,7 @@
 ```bash
 CLOUDFLARE_API_TOKEN=... \
 CLOUDFLARE_ACCOUNT_ID=... \
-OAUTH_REDIRECT_URI=https://7878gyc.github.io/orange-cloud/oauth-callback/ \
+OAUTH_REDIRECT_URI=https://orange-cloud-oauth.<你的子域>.workers.dev/oauth/callback \
 python3 scripts/setup-cloudflare-oauth.py
 ```
 
@@ -59,26 +59,41 @@ python3 scripts/setup-cloudflare-oauth.py
   里全部设为可选，App 的权限页才能按功能裁剪
 - 保持 **Private** 即可，私有 Client 只有你自己 Cloudflare 账号的成员能授权，个人自用足够
 
-## 第二步：准备回调中转地址
+## 第二步：部署 Cloudflare Worker 回调中转
 
-Cloudflare OAuth 只接受 `https://` 的 redirect_uri，授权完成后要 302/跳转回 App 的自定义 scheme
-`orangecloud://oauth/callback`。两种零成本做法，任选其一：
+Cloudflare OAuth 只接受 `https://` 的 redirect_uri；授权完成后需要 **302** 跳回 App 的自定义 scheme
+`orangecloud://oauth/callback`。GitHub Pages 静态页无法返回 302，已关闭，改用 Worker。
 
-### 选项 A：GitHub Pages（无需额外账号）
+仓库里的 Worker 代码：`worker/oauth-callback.js`；配置：`worker/wrangler.toml`。
 
-本仓库已带静态回调页 `docs/oauth-callback/index.html`，并且我已经为这个 fork 开启 GitHub Pages
-（Source：`main` / `/docs`）。回调地址是：
+### 方式 A：Cloudflare 控制台（不用装命令行）
 
-`https://7878gyc.github.io/orange-cloud/oauth-callback/`
+1. 打开 **Cloudflare Dashboard → Workers & Pages → Create → Create Worker**
+2. 名称填 `orange-cloud-oauth`（或你自己的名字），点 **Deploy**
+3. 点 **Edit code**，把 `worker/oauth-callback.js` 的全部内容粘进去，再点 **Deploy**
+4. 记下 Worker 地址，形如：
+   `https://orange-cloud-oauth.<你的子域>.workers.dev`
+5. 回调地址就是：
+   `https://orange-cloud-oauth.<你的子域>.workers.dev/oauth/callback`
 
-把这个地址填到 `OAUTH_REDIRECT_URI`，并在 Cloudflare OAuth Client 的 Redirect URL 里登记即可。
-如果以后仓库改名或 Pages 被关闭，到 **Settings → Pages** 重新选择 `main` / `/docs`，地址里的仓库名同步改掉。
+### 方式 B：Wrangler 命令行
 
-### 选项 B：Cloudflare Worker（302 跳转，更贴近官方实现）
+```bash
+cd worker
+npx wrangler login
+npx wrangler deploy
+```
 
-仓库里的 `docs/oauth-callback/worker.js` 可以直接粘到 Cloudflare Workers 的 Quick Edit 里部署，
-也可以 `wrangler deploy`。部署后的地址（如 `https://orange-cloud-oauth.<你的子域>.workers.dev/`）
-填到 `OAUTH_REDIRECT_URI` 和 OAuth Client 的 Redirect URL。
+部署完会打印 `https://orange-cloud-oauth.<你的子域>.workers.dev`；回调地址同样是后面加 `/oauth/callback`。
+
+### 最后一步：登记回调地址
+
+把上面得到的回调地址填到两个地方：
+
+1. 仓库 Secret `OAUTH_REDIRECT_URI`
+2. Cloudflare OAuth Client 的 **Redirect URL**（必须逐字符一致）
+
+Worker 只做 302 透传，不保存 code、不换 token；PKCE 和 state 校验都在 App 端完成。
 
 ## 第三步：运行构建
 

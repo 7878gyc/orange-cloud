@@ -1,0 +1,6 @@
+# Cloudflare Worker 配置：OAuth 回调中转（302 回 orangecloud://oauth/callback）
+# 部署：cd worker && npx wrangler deploy
+name = "orange-cloud-oauth"
+main = "oauth-callback.js"
+compatibility_date = "2026-12-27"
+workers_dev = true
