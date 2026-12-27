@@ -12,6 +12,9 @@ plugins {
 // 官方 OAuth Client（PKCE 公开客户端，非机密；与 iOS OAuthConfig.swift 同值）。
 // oss 自编译者在 local.properties 覆盖 OAUTH_CLIENT_ID 并自建回调，官方 Client 不向第三方构建开放。
 val officialOAuthClientId = "102240eb9095a1965ee11813ef4788cd"
+// Cloudflare 只接受 https redirect_uri；官方构建经 o-c.do 中转回 orangecloud://。
+// oss 自编译者须换成自己部署的回调中转（见 docs/oauth-callback/ 与仓库 README-OSS.md）。
+val officialOAuthRedirectUri = "https://o-c.do/oauth/callback"
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -19,6 +22,10 @@ val localProps = Properties().apply {
 fun oauthClientId(default: String): String =
     localProps.getProperty("OAUTH_CLIENT_ID")
         ?: providers.gradleProperty("OAUTH_CLIENT_ID").orNull
+        ?: default
+fun oauthRedirectUri(default: String): String =
+    localProps.getProperty("OAUTH_REDIRECT_URI")
+        ?: providers.gradleProperty("OAUTH_REDIRECT_URI").orNull
         ?: default
 
 // FCM（推送）配置：官方 play/direct 构建从 local.properties / -P 注入；缺省空串 = 推送不初始化（优雅降级）。
@@ -87,6 +94,7 @@ android {
             buildConfigField("boolean", "IS_OSS", "false")
             buildConfigField("boolean", "IS_DIRECT", "false")
             buildConfigField("String", "OAUTH_CLIENT_ID", "\"${oauthClientId(officialOAuthClientId)}\"")
+            buildConfigField("String", "OAUTH_REDIRECT_URI", "\"${oauthRedirectUri(officialOAuthRedirectUri)}\"")
         }
         create("oss") {
             dimension = "distribution"
@@ -96,6 +104,8 @@ android {
             buildConfigField("boolean", "IS_DIRECT", "false")
             // oss 默认不带官方 Client；自编译者用 local.properties 填
             buildConfigField("String", "OAUTH_CLIENT_ID", "\"${oauthClientId("")}\"")
+            // oss 默认不带官方回调中转；自编译者必须填自己部署的 https 回调地址
+            buildConfigField("String", "OAUTH_REDIRECT_URI", "\"${oauthRedirectUri("")}\"")
             // oss 不带官方 FCM 配置（即便 local.properties 有也清空，避免官方推送凭证进开源构建）
             buildConfigField("String", "FCM_PROJECT_ID", "\"\"")
             buildConfigField("String", "FCM_APP_ID", "\"\"")
@@ -111,6 +121,7 @@ android {
             buildConfigField("boolean", "IS_OSS", "false")
             buildConfigField("boolean", "IS_DIRECT", "true")
             buildConfigField("String", "OAUTH_CLIENT_ID", "\"${oauthClientId(officialOAuthClientId)}\"")
+            buildConfigField("String", "OAUTH_REDIRECT_URI", "\"${oauthRedirectUri(officialOAuthRedirectUri)}\"")
             // direct 不走 FCM（Firebase 只注册了 play 包名；FCM App ID 绑定包名，direct 用
             // play 的会不合规且国内环境 FCM 不可达）——清空即推送中心优雅降级，其余功能不受影响
             buildConfigField("String", "FCM_PROJECT_ID", "\"\"")

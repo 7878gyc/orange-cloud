@@ -15,6 +15,7 @@
     <string name="login_subtitle">Cloudflare 관리 클라이언트</string>
     <string name="login_secure">안전한 OAuth 2.0 · API 토큰 붙여넣기 불필요</string>
     <string name="login_failed">로그인에 실패했습니다. 다시 시도하세요</string>
+    <string name="login_oauth_not_configured">이 자체 빌드 버전에는 OAuth 클라이언트/콜백 URL이 설정되어 있지 않습니다. 저장소의 OSS 빌드 안내를 참고하세요.</string>
     <string name="perm_count">%1$d개 모듈 선택됨</string>
     <string name="perm_read">읽기 전용</string>
     <string name="perm_write">읽기/쓰기</string>

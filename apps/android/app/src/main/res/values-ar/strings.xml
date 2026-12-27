@@ -11,6 +11,7 @@
     <string name="login_subtitle">عميل إدارة Cloudflare</string>
     <string name="login_secure">OAuth 2.0 آمن · دون لصق رمز API</string>
     <string name="login_failed">فشل تسجيل الدخول، يرجى المحاولة مرة أخرى</string>
+    <string name="login_oauth_not_configured">هذا الإصدار المبني ذاتيًا لم يتم تكوين عميل OAuth أو عنوان استدعاء له. راجع تعليمات بناء OSS في المستودع.</string>
     <string name="perm_count">%1$d وحدات محددة</string>
     <string name="perm_read">للقراءة فقط</string>
     <string name="perm_write">قراءة وكتابة</string>

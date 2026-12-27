@@ -16,6 +16,7 @@
     <string name="login_subtitle">Cliente de gestão da Cloudflare</string>
     <string name="login_secure">OAuth 2.0 seguro · sem colar tokens de API</string>
     <string name="login_failed">Falha ao iniciar sessão, tente novamente</string>
+    <string name="login_oauth_not_configured">Esta versão compilada por si não tem um cliente OAuth nem um callback configurados. Consulte as instruções de compilação OSS do repositório.</string>
     <string name="perm_count">%1$d módulos selecionados</string>
     <string name="perm_read">Somente leitura</string>
     <string name="perm_write">Leitura e escrita</string>

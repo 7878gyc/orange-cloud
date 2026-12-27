@@ -11,6 +11,7 @@
     <string name="login_subtitle">Client de gestion Cloudflare</string>
     <string name="login_secure">OAuth 2.0 sécurisé · sans coller de jeton API</string>
     <string name="login_failed">Échec de la connexion, veuillez réessayer</string>
+    <string name="login_oauth_not_configured">Cette version auto-compilée n'a pas de client OAuth ni d'URL de rappel configurés. Consultez les instructions de compilation OSS du dépôt.</string>
     <string name="perm_count">%1$d modules sélectionnés</string>
     <string name="perm_read">Lecture seule</string>
     <string name="perm_write">Lecture &amp; écriture</string>

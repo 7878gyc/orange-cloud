@@ -24,7 +24,8 @@ _extracted/
 orange-cloud/
 
 # Docs
-docs
+docs/*
+!docs/oauth-callback/
 CLAUDE.md
 
 apps/ios/fastlane

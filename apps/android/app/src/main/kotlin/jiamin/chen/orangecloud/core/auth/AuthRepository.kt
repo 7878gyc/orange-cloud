@@ -96,6 +96,12 @@ class AuthRepository @Inject constructor(
      * 开无痕标签，实测均无效，勿走回头路。）
      */
     suspend fun buildAuthorizationUri(scopeString: String): Uri {
+        // 自编译（oss）构建若未注入自建 OAuth Client / 回调中转，直接给出可读错误，
+        // 不把空 client_id / redirect_uri 发给 Cloudflare 换回一个看不懂的授权页。
+        if (OAuthConfig.clientId.isBlank() || OAuthConfig.REDIRECT_URI.isBlank()) {
+            _state.value = _state.value.copy(redirectError = "oauth_not_configured")
+            throw OAuthRedirectException("oauth_not_configured")
+        }
         val verifier = PkceHelper.generateCodeVerifier()
         val challenge = PkceHelper.generateCodeChallenge(verifier)
         val state = UUID.randomUUID().toString()

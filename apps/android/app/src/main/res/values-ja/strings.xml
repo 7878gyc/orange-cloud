@@ -15,6 +15,7 @@
     <string name="login_subtitle">Cloudflare 管理クライアント</string>
     <string name="login_secure">安全な OAuth 2.0 · API トークン貼り付け不要</string>
     <string name="login_failed">ログインに失敗しました。再試行してください</string>
+    <string name="login_oauth_not_configured">この自己ビルド版には OAuth クライアント／コールバック URL が設定されていません。リポジトリの OSS ビルド手順を参照してください。</string>
     <string name="perm_count">%1$d 個のモジュールを選択</string>
     <string name="perm_read">読み取り専用</string>
     <string name="perm_write">読み書き</string>

@@ -11,6 +11,7 @@
     <string name="login_subtitle">Cloudflare-Verwaltungsclient</string>
     <string name="login_secure">Sicheres OAuth 2.0 · kein API-Token-Einfügen</string>
     <string name="login_failed">Anmeldung fehlgeschlagen, bitte erneut versuchen</string>
+    <string name="login_oauth_not_configured">Diese selbst erstellte Version hat keinen OAuth-Client/Rückruf konfiguriert. Siehe die OSS-Build-Anleitung im Repository.</string>
     <string name="perm_count">%1$d Module ausgewählt</string>
     <string name="perm_read">Nur Lesen</string>
     <string name="perm_write">Lesen &amp; Schreiben</string>

@@ -20,6 +20,7 @@
     <string name="login_subtitle">Cloudflare 管理客户端</string>
     <string name="login_secure">安全 OAuth 2.0 · 无需粘贴 API Token</string>
     <string name="login_failed">登录失败，请重试</string>
+    <string name="login_oauth_not_configured">此自编译版本尚未配置 OAuth Client / 回调地址，请查看仓库的 OSS 构建说明</string>
     <string name="perm_count">已选 %1$d 个模块</string>
     <string name="perm_read">只读</string>
     <string name="perm_write">读写</string>

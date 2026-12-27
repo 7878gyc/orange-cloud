@@ -11,6 +11,7 @@
     <string name="login_subtitle">Cloudflare yönetim istemcisi</string>
     <string name="login_secure">Güvenli OAuth 2.0 · API anahtarı yapıştırma yok</string>
     <string name="login_failed">Oturum açma başarısız, lütfen tekrar deneyin</string>
+    <string name="login_oauth_not_configured">Bu kendi derlediğiniz sürümde OAuth istemcisi/geri dönüş adresi yapılandırılmamış. Depodaki OSS derleme talimatlarına bakın.</string>
     <string name="perm_count">%1$d modül seçildi</string>
     <string name="perm_read">Salt okunur</string>
     <string name="perm_write">Okuma ve yazma</string>
