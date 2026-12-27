@@ -16,7 +16,7 @@
     <string name="login_subtitle">Cloudflare management client</string>
     <string name="login_secure">Secure OAuth 2.0 · no API token pasting</string>
     <string name="login_failed">Sign-in failed, please try again</string>
-    <string name="login_oauth_not_configured">This self-built version has no OAuth client/callback configured. See the repository's OSS build instructions.</string>
+    <string name="login_oauth_not_configured">This self-built version has no OAuth client/callback configured. See the repository\'s OSS build instructions.</string>
     <string name="perm_count">%1$d modules selected</string>
     <string name="perm_read">Read-only</string>
     <string name="perm_write">Read &amp; write</string>
